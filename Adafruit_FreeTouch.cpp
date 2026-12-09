@@ -142,6 +142,16 @@ uint16_t Adafruit_FreeTouch::measureRaw(void) {
   return adafruit_ptc_get_conversion_result(PTC);
 }
 
+void startMeasure() {
+  adafruit_ptc_start_conversion(PTC, &config);
+}
+bool poll(uint16_t *out) {
+  if (!adafruit_ptc_is_conversion_finished(PTC))
+    return false;
+  *out = adafruit_ptc_get_conversion_result(PTC) >> config.oversample;
+  return true;
+}
+
 /*********************************** low level config **/
 
 int Adafruit_FreeTouch::getYLine(void) {

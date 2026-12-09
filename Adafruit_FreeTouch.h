@@ -14,6 +14,9 @@ public:
   uint16_t measure(void);
   uint16_t measureRaw(void);
 
+  void startMeasure();
+  bool poll(uint16_t *out);
+
 private:
   void ptcInitSettings(void);
   void ptcConfigIOpin(void);
